@@ -23,15 +23,15 @@ class StudentController extends Controller
 
     // POST /api/students
     public function store(Request $request) {
-        $validated = $request->validate([
-            'name'  => 'required|string',
-            'nim'   => 'required|unique:students',
-            'email' => 'required|email|unique:students',
-            
-        ]);
-        $student = Student::create($validated);
-        return response()->json($student, 201);
-    }
+    $validated = $request->validate([
+        'name'  => 'required|string',
+        'nim'   => 'required|unique:students',
+        'email' => 'required|email|unique:students',
+        'major' => 'required|string',
+    ]);
+    $student = Student::create($validated);
+    return response()->json($student, 201);
+}
 
     // PUT /api/students/{id}
     public function update(Request $request, $id) {
